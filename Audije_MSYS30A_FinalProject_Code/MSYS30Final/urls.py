@@ -19,6 +19,6 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('', views.hello_world, name='hello_world'),
+    path('', views.hometable, name='hometable'),
+    path('sort_by/<str:dept>', views.sort_by, name='sort_by'),
 ]

@@ -1,0 +1,17 @@
+                <li>
+                    {% for m in members %}
+                        {% if subor in m.role.all %}
+                            [{{ m.surname }}, {{ m.livedName }}] 
+                        {% endif %}
+                    {% endfor %}
+                    ({{ subor.role }})
+                    {% if subor.subordinates.all %}
+                    <ul>
+                        {% for subordinate in subor.subordinates.all %}
+                            {% if subordinate in roles %}
+                                {% include 'MSYS30Final/tree_node.html' with subor=subordinate %}
+                            {% endif %}
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </li>

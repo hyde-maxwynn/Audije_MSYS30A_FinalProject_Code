@@ -1,0 +1,41 @@
+{% extends 'MSYS30Final/homepage.html' %}
+{% load static %}
+
+{% block table %}
+
+        <table>
+            <tr>
+                <th>Full Name</th>
+                <th>ID Number</th>
+                <th>Email</th>
+                <th>Role/s</th>
+            </tr>
+            {% for m in members %}
+            <tr>
+                <td>{{ m.surname }}, {{ m.livedName }}</td>
+                <td>{{ m.idNumber }}</td>
+                <td>{{ m.emailContact }}</td>
+                <td>{% for r in roles %}{% for mr in m.role.all %}{% if r == mr %}{{ r.role }}. {% endif %}{% endfor %}{% endfor %}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        {% block tree %}
+        {% endblock %}
+
+{% endblock %}
+
+{% block filter%}
+
+    <h3>Sort Members</h3>
+        <form method="POST">{% csrf_token %}
+            <label>By Department</label>
+            <select name="dept">
+                {% for d in departments %}
+                <option value="{{ d.pk }}">{{ d.department }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit">Sort</button>
+        </form>
+
+{% endblock %}

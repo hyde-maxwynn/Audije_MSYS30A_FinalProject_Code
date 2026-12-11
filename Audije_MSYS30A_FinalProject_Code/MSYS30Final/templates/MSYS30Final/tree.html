@@ -1,0 +1,10 @@
+{% extends 'MSYS30Final/hometable.html' %}
+{% load static %}
+
+{% block tree %}
+
+        <ul>
+            {% include 'MSYS30Final/tree_node.html' with subor=root_role %}
+        </ul>
+
+{% endblock %}
