@@ -1,1 +1,1 @@
-# Audije_MSYS30A_FinalProject_Code
+This program utilizes Django. Run the server by activating a virtual environment and running the manage.py server through the terminal.
