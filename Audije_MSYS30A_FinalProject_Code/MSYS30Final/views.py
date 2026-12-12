@@ -22,11 +22,10 @@ def sort_by(request, dept):
     department_objects = Department.objects.all()
     relevant_roles = Role.objects.filter(departments=department).order_by('level')
     relevant_members = Member.objects.none()
-    stopthis = False
     
     for roles in relevant_roles:
         current_role = roles
-        members_in_role = Member.objects.filter(role=current_role).order_by('surname') # either I change this into my own algorithm or I keep it like this
+        members_in_role = Member.objects.filter(role=current_role).order_by('surname')
         relevant_members |= members_in_role
         
     relevant_members = relevant_members.distinct()
@@ -40,4 +39,4 @@ def sort_by(request, dept):
         else:
             return redirect('sort_by', dept)
     
-    return render(request, 'MSYS30Final/tree.html', {'members':relevant_members,'roles':relevant_roles,'departments':department_objects,'root_role':root_role,'stopthis':stopthis})
+    return render(request, 'MSYS30Final/tree.html', {'members':relevant_members,'roles':relevant_roles,'departments':department_objects,'root_role':root_role})

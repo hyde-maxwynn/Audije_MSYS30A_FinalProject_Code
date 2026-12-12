@@ -1,10 +1,10 @@
                 <li>
+                    <small>({{ subor.role }})</small>
                     {% for m in members %}
                         {% if subor in m.role.all %}
-                            [{{ m.surname }}, {{ m.livedName }}] 
+                            <br>{{ m.surname }}, {{ m.livedName }} 
                         {% endif %}
                     {% endfor %}
-                    ({{ subor.role }})
                     {% if subor.subordinates.all %}
                     <ul>
                         {% for subordinate in subor.subordinates.all %}
